@@ -1,0 +1,353 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gestão de projetos na prática · ProjectFlow Pro</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f7f1;color:#152f31;font:16px/1.55 system-ui,sans-serif}main,header,footer{width:min(1120px,92%);margin:auto}header,nav,.row,.brand{display:flex;align-items:center;justify-content:space-between;gap:14px}header{height:80px}.brand{font-weight:760;letter-spacing:-.6px;font-size:20px;gap:9px}a{color:#086859;text-underline-offset:4px}header a{font-size:14px;color:inherit;text-decoration:none;font-weight:600}nav{gap:25px}button,input{font:inherit}button,.cta{border:none;border-radius:10px;padding:12px 19px;font-weight:650;cursor:pointer;background:#e7ebe4;color:inherit;text-decoration:none;display:inline-block}button:hover,.cta:hover{box-shadow:0 0 0 2px #46ad99}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #dc762b}section{scroll-margin:16px}#hero{background:#103e40;color:white;position:relative;border-radius:26px;overflow:hidden;padding:48px 5%}#hero div{position:relative;width:57%}#hero svg{position:absolute;height:100%;right:0;top:0;width:48%}small{font-size:12px;font-weight:740;letter-spacing:1.6px;text-transform:uppercase;color:#167364}#hero small{color:#acdecf}h1,h2,h3{line-height:1.1;letter-spacing:-.045em;margin:14px 0}h1{font-size:clamp(40px,5vw,65px)}h1 em{color:#cef28c;font-family:Georgia,serif;font-weight:400}#hero p{max-width:410px;color:#d5e9e6;margin-bottom:26px}.cta{background:#cef28c;color:#143b36}.cta span{margin-left:18px}h2{font-size:32px}.top{margin:32px 0 18px}progress{accent-color:#167364;width:125px;height:12px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.tile,article,details{padding:24px;background:white;border:1px solid #dae1da;border-radius:18px;text-align:left}.tile{font-weight:400;display:flex;flex-direction:column;align-items:flex-start}.tile strong{font-size:23px;letter-spacing:-.8px;margin:14px 0 4px}.tile span{color:#516666;margin-bottom:20px}.tile b{margin-top:auto;color:#086859;font-size:14px}.tile small{background:#daf3e7;border-radius:6px;padding:4px 9px}.tile:nth-child(2) small{background:#ffebd1;color:#874310}.tile:nth-child(3) small{background:#eee8ff;color:#56418f}.tile[aria-pressed=true]{border-color:#137364;box-shadow:inset 0 0 0 1px #137364}article{margin:22px 0;padding:clamp(18px,4vw,52px)}article>div{max-width:800px;margin:auto}h3{font-size:23px;margin-top:28px}p{margin:12px 0}.case{background:#edf6ee;padding:18px;border-left:4px solid #22846f;border-radius:4px 12px 12px 4px;margin:20px 0}.option{width:100%;margin:4px 0;text-align:left;background:#f3f5f1}.option[aria-pressed=true],.next{background:#115b50;color:white}summary{cursor:pointer;font-weight:700}details{margin:10px 0}label{display:block;font-weight:600}input{display:block;width:100%;margin:5px 0 12px;padding:10px;border:1px solid #809890;border-radius:8px}output{display:block;margin:12px 0;font-weight:600}footer{padding:36px 0;color:#47635e}#feedback{margin:12px 0;font-weight:600}#refs a{display:inline-block;padding:8px 0}#refs{margin:34px 0}.muted{font-size:14px;color:#48605c}
+@media(max-width:760px){.grid{grid-template-columns:1fr;gap:10px}#hero div{width:100%}#hero{padding:28px 22px 155px}#hero svg{top:auto;bottom:-18px;right:-8px;height:205px;width:74%}#hero p{font-size:15px;margin-bottom:16px}.brand{font-size:17px}header{height:66px}nav a:first-child{display:none}nav{gap:12px}header a{font-size:13px}h2{font-size:25px}.tile{padding:16px}.tile strong{margin:6px 0}.tile span{margin-bottom:8px}.top{margin:18px 0 8px}progress{width:85px}.row{flex-wrap:wrap}.top{flex-wrap:nowrap}.cta{font-size:14px;padding:11px}.cta span{margin-left:6px}}
+.switch{display:flex;gap:5px;background:#092e30;padding:5px;border-radius:13px;width:fit-content;max-width:100%}.switch button{background:transparent;color:#fff;padding:9px 16px}.switch [aria-pressed=true]{color:#103e40;background:#cef28c}#hero #intro{margin:14px 0;line-height:1.5;min-height:3em}#intro b{color:white}#hero .cta{background:white}#hero{padding-block:33px}#hero h1{margin-top:8px}.case{overflow-wrap:anywhere}@media(max-width:760px){#hero{padding:22px 17px 155px}.switch button{font-size:14px;padding:9px 11px}#hero svg{height:178px}#hero h1{font-size:36px}#hero #intro{min-height:4.5em}}
+</style>
+<header><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#125952"/><path d="M6 10h13m-9 6h16M15 22h7" stroke="#cdf58e" stroke-linecap="round" stroke-width="3"/></svg>ProjectFlow Pro</div><nav><a href="#paths">Trilhas</a><a href="#lab">Simulador</a><a href="#refs">Fontes</a></nav></header>
+<main><section id="hero">
+<svg viewBox="0 0 500 410" aria-hidden="true">
+<defs><pattern id="grid" width="38" height="22" patternUnits="userSpaceOnUse"><path d="M0 0L38 22M0 22L38 0" stroke="#73caba" stroke-width=".55" opacity=".4"/></pattern>
+<g id="block"><path fill="#258579" d="M0 0l84 46v66L0 66Z"/><path fill="#135c59" d="M84 46l82-46v66l-82 46Z"/><path fill="#8de2c8" d="M0 0l82-46 84 46-82 46Z"/></g></defs>
+<circle cx="293" cy="210" r="183" fill="url(#grid)"/><circle cx="293" cy="210" r="182" fill="none" stroke="#52958c" stroke-dasharray="3 8"/>
+<use href="#block" x="260" y="240"/><use href="#block" x="260" y="176"/><use href="#block" x="260" y="112"/><use href="#block" x="179" y="251"/><use href="#block" x="179" y="187"/><use href="#block" x="98" y="263"/>
+<path fill="#cef28c" d="M260 112l82-46 84 46-82 46Z"/><path d="M340 110V21" stroke="white" stroke-width="5" stroke-linecap="round"/><path d="M342 23q23-13 48 0t42-1v45q-18 13-42 0t-48 0" fill="#ff9761"/>
+<path d="M26 314l156-51v-32l81-44v-32l48-26" stroke="white" stroke-width="3" fill="none" stroke-dasharray="6 6"/><g fill="#fff" stroke="#14685c" stroke-width="4"><circle cx="182" cy="263" r="9"/><circle cx="263" cy="187" r="9"/></g>
+<g transform="translate(65 87) rotate(-9)"><rect width="130" height="94" rx="13" fill="#fffef1"/><path d="M18 23h46" stroke="#173a38" stroke-width="6" stroke-linecap="round"/><path d="M20 46h35m-12 14h44M70 74h39" stroke="#2f9e89" stroke-width="9" stroke-linecap="round"/><circle cx="107" cy="20" r="14" fill="#cef28c"/><path d="M100 20l5 5 9-11" fill="none" stroke="#13423d" stroke-width="3"/></g></svg>
+<div><small>Academia · ProjectFlow Pro</small><h1>Gestão de projetos<br><em>na prática</em></h1><section class="switch" role="group" aria-label="Escolha a obra"><button id="build">Construção</button><button id="reno">Reforma</button></section><p id="intro" aria-live="polite"></p><a id="start" class="cta" href="#lesson">Estudar esta obra <span>→</span></a></div></section>
+<section id="paths"><div class="row top"><h2>Escolha sua trilha</h2><div class="muted"><span id="score"></span><br><progress aria-label="Aulas concluídas" max="9" value="0"></progress></div></div><div id="cards" class="grid"></div></section>
+<article id="lesson" tabindex="-1"><div id="content"></div></article>
+<section id="lab"><small>Laboratório · Valor agregado</small><h2>Gastar menos é sempre bom?</h2><p>Altere os valores de <b id="project"></b> e compare o trabalho entregue ao que estava planejado. Use a mesma data de corte e a mesma moeda.</p>
+<article><div><div class="grid"><label>Planejado (PV) em R$<input id="pv" inputmode="decimal" value="9583,33"></label><label>Agregado (EV) em R$<input id="ev" inputmode="decimal" value="10300"></label><label>Custo real (AC) em R$<input id="ac" inputmode="decimal" value="8200"></label></div>
+<button class="next" id="calc">Calcular</button> <button id="example">Restaurar exemplo</button><output id="result" class="case" aria-live="polite"></output>
+<p class="muted">SPI = EV ÷ PV. CPI = EV ÷ AC. EV é o valor orçado do trabalho aceito. O SPI mede avanço em valor, sem indicar quantos dias faltam. Confira também o caminho crítico.</p></div></article></section>
+<section id="refs"><small>Biblioteca</small><h2>Referências para aprofundar</h2>
+<div id="sources"></div></section></main><footer>ProjectFlow Pro · Lucas Wahl da Silva<br>Material didático independente. Obras e valores fictícios para estudo. O progresso é registrado apenas neste navegador, quando disponível. <button id="reset">Reiniciar esta obra</button></footer>
+<script>
+const $=id=>document.getElementById(id);
+const sources=[
+['PMI · PMBOK® Guide, 8ª edição','https://www.pmi.org/standards/pmbok','Como adaptar a gestão ao contexto e avaliar o valor entregue.'],
+['Schwaber e Sutherland · Guia do Scrum','https://scrumguides.org/download.html','Objetivos, responsabilidades e eventos. Selecione Português do Brasil.'],
+['The Kanban Guide','https://kanbanguides.org/','Como explicitar o fluxo e acompanhar itens em andamento.'],
+['GAO · Schedule Assessment Guide','https://www.gao.gov/products/gao-16-89g','Dependências, folgas, caminho crítico e qualidade do cronograma.'],
+['GAO · Cost Estimating and Assessment Guide','https://www.gao.gov/products/gao-20-195g','Estimativas, premissas de custo e gestão do valor agregado.']];
+$('sources').innerHTML=sources.map(([title,url,text],i)=>'<details id="s'+i+'"><summary>'+title+'</summary>'+text+'<br><a href="'+url+'" target="_blank" rel="noopener noreferrer">Consultar fonte oficial ↗</a></details>').join('');
+const paths=[['Iniciante','Do objetivo ao plano','Defina entregas, limites e responsáveis.'],['Intermediário','Da equipe à entrega','Organize o fluxo, os prazos e os riscos.'],['Avançado','Dos dados à decisão','Interprete custos e compare alternativas.']];
+const courses=[
+ [
+  [
+   "Comece pelo resultado",
+   "Um projeto é um esforço temporário para criar algo único. A entrega é o que a equipe produz. O benefício é a mudança que essa entrega permite. Combine desde o início quem medirá o benefício e quando.",
+   "A família quer deixar o aluguel em oito meses. A casa de 120 m² terá três quartos e dois banheiros. O orçamento de R$ 350 mil exclui a compra do terreno. Qual benefício a família espera obter com a entrega das chaves?",
+   "Como verificar esse benefício?",
+   [
+    "Contar os quartos",
+    "Confirmar a mudança e o fim do aluguel no prazo",
+    "Somar as horas da equipe"
+   ],
+   1,
+   "Os quartos fazem parte da entrega. A economia começa quando a família pode se mudar e encerrar a locação.",
+   "No projeto, registre a entrega, a data e o responsável. Em Escopo, documente o critério de sucesso.",
+   0
+  ],
+  [
+   "Divida o escopo em entregas",
+   "A estrutura analítica do projeto (EAP) divide o escopo em partes verificáveis. Para cada parte, defina um critério de aceite e quem pode aprová-la. Registre exclusões para evitar expectativas diferentes.",
+   "A equipe organiza a obra em projetos e aprovações, fundação, estrutura, cobertura, instalações, acabamentos e entrega. A família pede uma área gourmet fora do plano aprovado.",
+   "Como tratar o pedido?",
+   [
+    "Incluir sem revisar o plano",
+    "Usar toda a reserva",
+    "Registrar custo, prazo e impacto para aprovação"
+   ],
+   2,
+   "Antes de contratar, compare o novo escopo com o limite de R$ 350 mil e a data de mudança. Documente a decisão.",
+   "Em Escopo, registre o pedido. Se aprovado, revise também tarefas, prazos e orçamento.",
+   0
+  ],
+  [
+   "Defina quem decide",
+   "Identifique quem executa, quem aprova, quem precisa ser consultado e quem recebe a informação. Essa divisão é conhecida como RACI. Uma aprovação sem prazo pode virar um gargalo.",
+   "Bia elabora o projeto da cozinha. A família delega a Rui a aprovação comercial dos armários. O instalador confirma as medidas e a loja aguarda o aceite.",
+   "Quem libera a compra?",
+   [
+    "Rui",
+    "Bia",
+    "O instalador"
+   ],
+   0,
+   "Rui tem a autoridade comercial. A validação técnica continua com os profissionais responsáveis.",
+   "Atribua a revisão à pessoa responsável pelo aceite e indique o prazo. Responsabilidade pelo trabalho e permissão de acesso são decisões separadas.",
+   0
+  ],
+  [
+   "Encontre o caminho crítico",
+   "Uma sequência crítica determina a menor duração viável no modelo de cronograma. A folga total indica quanto uma atividade pode atrasar sem adiar o término, nas condições atuais. Pode haver mais de um caminho crítico.",
+   "Após 2 dias de levantamento, o orçamento das esquadrias leva 4 dias e o dos pisos leva 3, em paralelo. A contratação conjunta exige mais 2 dias depois de ambos. O plano soma 2 + 4 + 2 = 8 dias.",
+   "Se os pisos passarem a exigir 5 dias, qual será a duração total?",
+   [
+    "8 dias",
+    "9 dias",
+    "13 dias"
+   ],
+   1,
+   "O ramo dos pisos consome um dia de folga e passa a controlar a contratação. São 2 + 5 + 2 dias.",
+   "No Gantt, confira predecessoras, folgas e recursos compartilhados antes de prometer uma data.",
+   3
+  ],
+  [
+   "Controle o trabalho em andamento",
+   "No Kanban, explicite quando um item começa e termina. Limite o trabalho em andamento (WIP) para que a equipe perceba filas. Acompanhe o tempo entre início e término e quantos itens terminam por semana.",
+   "A equipe aceita duas compras em revisão por vez. Pisos e janelas já ocupam as vagas. Falta confirmar as medidas das janelas e a cotação das portas acaba de chegar.",
+   "Qual ação respeita o limite?",
+   [
+    "Resolver a pendência das janelas antes de puxar as portas",
+    "Abrir três revisões",
+    "Marcar as janelas como aprovadas"
+   ],
+   0,
+   "Liberar uma vaga exige terminar de fato a revisão. Anote o tempo que a pendência consumiu.",
+   "No Quadro, combine o limite com a equipe e identifique os bloqueios. Um quadro sozinho não implementa Scrum.",
+   2
+  ],
+  [
+   "Prepare uma resposta ao risco",
+   "Descreva causa, evento incerto e consequência. A mitigação reduz probabilidade ou impacto antes do evento. Uma contingência entra em ação quando um gatilho é atingido. Atribua um responsável.",
+   "Chuvas podem atrasar as entregas. A equipe acompanha a previsão e reserva uma segunda data. Se o acesso for interditado, o fornecedor transferirá a entrega para essa data.",
+   "Qual ação corresponde à contingência?",
+   [
+    "Consultar a previsão",
+    "Estimar a probabilidade",
+    "Remarcar após a interdição"
+   ],
+   2,
+   "A interdição é o gatilho. Reservar a data é preparação e usá-la é a resposta ao evento.",
+   "Em Riscos, registre responsável, mitigação e contingência. Revise a situação antes de quinta.",
+   0
+  ],
+  [
+   "Leia prazo e custo em conjunto",
+   "Na mesma data de corte, compare o valor planejado (PV), o valor orçado do trabalho efetivamente entregue (EV) e o custo real (AC). Compare apenas trabalhos com o mesmo escopo e critérios de medição.",
+   "No quarto mês, o plano previa R$ 175 mil em entregas. A equipe concluiu o equivalente a R$ 140 mil e gastou R$ 160 mil.",
+   "O que significa ter gasto menos que o previsto?",
+   [
+    "Economia garantida",
+    "O avanço ficou abaixo do plano e o custo superou o valor entregue",
+    "A obra está adiantada"
+   ],
+   1,
+   "SPI = 140 ÷ 175 = 0,80. CPI = 140 ÷ 160 = 0,875. O gasto foi R$ 15 mil menor que o planejado, mas superou o trabalho entregue em R$ 20 mil.",
+   "Em Controle físico-financeiro, confira os indicadores. Experimente “Restaurar exemplo” no simulador abaixo.",
+   4
+  ],
+  [
+   "Faça uma previsão com premissas",
+   "O orçamento ao término (BAC) é a referência aprovada. Se a eficiência de custo atual persistir, a estimativa ao término é EAC = BAC ÷ CPI. O custo restante estimado é ETC = EAC − AC.",
+   "O orçamento é R$ 350 mil. Com CPI de 0,875 e custo acumulado de R$ 160 mil, estime o custo final caso a eficiência permaneça igual. Use o índice sem arredondar.",
+   "Quanto ainda falta gastar nesse cenário?",
+   [
+    "R$ 240 mil",
+    "R$ 190 mil",
+    "R$ 400 mil"
+   ],
+   0,
+   "350 ÷ 0,875 = 400 mil no total. Subtraia os 160 mil já gastos. A projeção supera o orçamento em R$ 50 mil.",
+   "Compare custos comprometidos, quantidades e preços unitários. Preserve a linha de base para explicar variações.",
+   4
+  ],
+  [
+   "Teste a robustez de uma escolha",
+   "Na soma ponderada (WSM), converta critérios para uma escala comparável em que notas maiores sejam melhores. Defina os pesos antes de avaliar as alternativas. Verifique restrições obrigatórias antes de pontuar.",
+   "Para escolher janelas, as notas de prazo e preço são 9 e 6 para A, 7 e 9 para B. Com 60% para prazo e 40% para preço, ambos somam 7,8.",
+   "Se o prazo passar a pesar 80% e o preço 20%, quem vence?",
+   [
+    "B",
+    "Continuam empatados",
+    "A"
+   ],
+   2,
+   "A soma 9 × 0,8 + 6 × 0,2 = 8,4. B soma 7,4. Confirme que ambas atendem às especificações obrigatórias antes de pontuar.",
+   "Na Análise multicritério, teste pesos distintos no WSM. O exemplo é didático. Para aprofundar decisões de projeto, consulte o PMI.",
+   0
+  ]
+ ],
+ [
+  [
+   "Comece pelo resultado",
+   "Um projeto é um esforço temporário para criar algo único. A entrega é o que a equipe produz. O benefício é a mudança que essa entrega permite. Combine desde o início quem medirá o benefício e quando.",
+   "A família vai reformar cozinha e banheiro e ampliar a lavanderia em 8 m². O teto é R$ 90 mil em 12 semanas. Durante a obra, a cozinha pode ficar indisponível por até 10 dias.",
+   "Como acompanhar o impacto na rotina?",
+   [
+    "Registrar quantos dias a cozinha ficou sem uso",
+    "Contar caixas de pisos",
+    "Conferir o total de contratos"
+   ],
+   0,
+   "O limite de dez dias traduz uma necessidade da família em um critério mensurável. Combine antes o que significa uma cozinha utilizável.",
+   "No projeto, registre a entrega, a data e o responsável. Em Escopo, documente o critério de sucesso.",
+   0
+  ],
+  [
+   "Divida o escopo em entregas",
+   "A estrutura analítica do projeto (EAP) divide o escopo em partes verificáveis. Para cada parte, defina um critério de aceite e quem pode aprová-la. Registre exclusões para evitar expectativas diferentes.",
+   "O plano cobre cozinha, banheiro e lavanderia. Na segunda semana, os moradores pedem também a pintura dos quartos.",
+   "Qual decisão preserva o controle do escopo?",
+   [
+    "Comprar a tinta imediatamente",
+    "Orçar o pedido e submeter prazo e custo à família",
+    "Retirar um item contratado sem comunicar"
+   ],
+   1,
+   "A pintura muda o escopo. Registre a decisão e ajuste o plano somente após a aprovação.",
+   "Em Escopo, registre o pedido. Se aprovado, revise também tarefas, prazos e orçamento.",
+   0
+  ],
+  [
+   "Defina quem decide",
+   "Identifique quem executa, quem aprova, quem precisa ser consultado e quem recebe a informação. Essa divisão é conhecida como RACI. Uma aprovação sem prazo pode virar um gargalo.",
+   "Lia coordena a reforma. O marceneiro prepara o desenho e Marta, proprietária, aprova a distribuição dos armários. Os moradores recebem o calendário das intervenções.",
+   "Quem precisa dar o aceite do desenho?",
+   [
+    "Os moradores em conjunto",
+    "O marceneiro",
+    "Marta"
+   ],
+   2,
+   "Marta aprova a distribuição. O marceneiro executa e Lia acompanha a data de aprovação para evitar atrasos.",
+   "Atribua a revisão à pessoa responsável pelo aceite e indique o prazo. Responsabilidade pelo trabalho e permissão de acesso são decisões separadas.",
+   0
+  ],
+  [
+   "Encontre o caminho crítico",
+   "Uma sequência crítica determina a menor duração viável no modelo de cronograma. A folga total indica quanto uma atividade pode atrasar sem adiar o término, nas condições atuais. Pode haver mais de um caminho crítico.",
+   "Após 1 dia de medição, o fornecedor prepara a bancada em 6 dias e outra equipe prepara os armários em 4 dias. A instalação conjunta dura 2 dias e depende de ambos.",
+   "Se os armários levarem 5 dias, quanto dura o conjunto?",
+   [
+    "9 dias",
+    "10 dias",
+    "14 dias"
+   ],
+   0,
+   "A bancada continua determinando o prazo. O total é 1 + 6 + 2. Dos dois dias de folga dos armários, sobra um.",
+   "No Gantt, confira predecessoras, folgas e recursos compartilhados antes de prometer uma data.",
+   3
+  ],
+  [
+   "Controle o trabalho em andamento",
+   "No Kanban, explicite quando um item começa e termina. Limite o trabalho em andamento (WIP) para que a equipe perceba filas. Acompanhe o tempo entre início e término e quantos itens terminam por semana.",
+   "Na reforma, só um ambiente pode ficar indisponível por vez. O banheiro está em revisão final e o instalador quer desmontar a cozinha.",
+   "O que fazer primeiro?",
+   [
+    "Iniciar a desmontagem",
+    "Verificar o aceite e liberar o banheiro",
+    "Ocultar o cartão do banheiro"
+   ],
+   1,
+   "O limite protege a rotina dos moradores. Acompanhe o período real de indisponibilidade e só libere o próximo ambiente após o aceite.",
+   "No Quadro, combine o limite com a equipe e identifique os bloqueios. Um quadro sozinho não implementa Scrum.",
+   2
+  ],
+  [
+   "Prepare uma resposta ao risco",
+   "Descreva causa, evento incerto e consequência. A mitigação reduz probabilidade ou impacto antes do evento. Uma contingência entra em ação quando um gatilho é atingido. Atribua um responsável.",
+   "Ao retirar um revestimento, a equipe pode encontrar umidade oculta. A família reservou recursos para uma avaliação especializada se houver sinais de infiltração.",
+   "Qual é o gatilho da contingência?",
+   [
+    "A criação da reserva",
+    "A assinatura do contrato",
+    "A identificação de sinais de infiltração"
+   ],
+   2,
+   "O sinal observado aciona a avaliação. Registre o impacto estimado e a decisão antes de alterar o plano.",
+   "Em Riscos, registre responsável, mitigação e contingência. Revise a situação antes de quinta.",
+   0
+  ],
+  [
+   "Leia prazo e custo em conjunto",
+   "Na mesma data de corte, compare o valor planejado (PV), o valor orçado do trabalho efetivamente entregue (EV) e o custo real (AC). Compare apenas trabalhos com o mesmo escopo e critérios de medição.",
+   "Na sexta semana, estavam planejados R$ 45 mil em entregas. A equipe entregou R$ 36 mil em valor orçado e gastou R$ 40 mil.",
+   "Como interpretar os índices?",
+   [
+    "SPI 0,80 e CPI 0,90",
+    "SPI 0,90 e CPI 0,80",
+    "Ambos acima de 1"
+   ],
+   0,
+   "Divida 36 por 45 para medir avanço e 36 por 40 para medir eficiência de custo. Verifique quais pendências ameaçam a liberação da cozinha.",
+   "Em Controle físico-financeiro, confira os indicadores. Experimente “Restaurar exemplo” no simulador abaixo.",
+   4
+  ],
+  [
+   "Faça uma previsão com premissas",
+   "O orçamento ao término (BAC) é a referência aprovada. Se a eficiência de custo atual persistir, a estimativa ao término é EAC = BAC ÷ CPI. O custo restante estimado é ETC = EAC − AC.",
+   "O custo real acumulado é R$ 40 mil e o orçamento é R$ 90 mil. Suponha que o CPI permaneça em 0,90.",
+   "Qual é o custo final projetado?",
+   [
+    "R$ 90 mil",
+    "R$ 100 mil",
+    "R$ 60 mil"
+   ],
+   1,
+   "90 ÷ 0,90 = 100 mil. Restam R$ 60 mil a gastar. Verifique se o desvio foi pontual antes de renegociar o orçamento.",
+   "Compare custos comprometidos, quantidades e preços unitários. Preserve a linha de base para explicar variações.",
+   4
+  ],
+  [
+   "Teste a robustez de uma escolha",
+   "Na soma ponderada (WSM), converta critérios para uma escala comparável em que notas maiores sejam melhores. Defina os pesos antes de avaliar as alternativas. Verifique restrições obrigatórias antes de pontuar.",
+   "Dois fornecedores de armários atendem aos requisitos. Em prazo e preço, A recebe 6 e 10, B recebe 9 e 7. Para reduzir o tempo sem cozinha, prazo pesa 70% e preço 30%.",
+   "Qual proposta fica em primeiro lugar?",
+   [
+    "A, com 10 pontos",
+    "Empate",
+    "B, com 8,4 pontos"
+   ],
+   2,
+   "A soma 7,2 e B soma 8,4. Se os pesos forem iguais, ambos somam 8. Se o prazo de dez dias for obrigatório, descarte antes qualquer proposta que o ultrapasse.",
+   "Na Análise multicritério, teste pesos distintos no WSM. O exemplo é didático. Para aprofundar decisões de projeto, consulte o PMI.",
+   0
+  ]
+ ]
+];
+let done=[],current=0,lessons,key,caseName,mode;
+function resume(){const n=lessons.findIndex((_,i)=>!done.includes(i));return n<0?0:n}
+function choose(n){
+ if(n===mode)return;
+ mode=n;lessons=courses[n];key='pfObraV1-'+n;
+ caseName=n?'Reforma Ipê':'Residência Horizonte';
+ $('intro').innerHTML='<b>'+caseName+' · '+(n?'R$ 90 mil · 12 semanas':'R$ 350 mil · 8 meses')+'</b><br>'+(n?'Renove a cozinha e o banheiro e amplie a lavanderia sem perder de vista a rotina da família.':'Planeje uma casa de 120 m², da aprovação do projeto à entrega das chaves.');
+ $('project').textContent=caseName;
+ $('build').setAttribute('aria-pressed',n===0);$('reno').setAttribute('aria-pressed',n===1);
+ done=[];
+ try{localStorage.setItem('pfObraAtual',n);done=JSON.parse(localStorage.getItem(key)||'[]').filter(i=>Number.isInteger(i)&&i>=0&&i<9)}catch{}
+ initial();show(resume(),false)
+}
+function initial(){const values=mode?[45000,36000,40000]:[175000,140000,160000];['pv','ev','ac'].forEach((id,i)=>$(id).value=values[i]);calc()}
+$('build').onclick=()=>choose(0);$('reno').onclick=()=>choose(1);
+function cards(){
+$('score').textContent=done.length+' de 9 aulas';document.querySelector('progress').value=done.length;
+$('cards').replaceChildren();paths.forEach(([level,title,desc],i)=>{
+let b=document.createElement('button');b.className='tile';b.setAttribute('aria-pressed',Math.floor(current/3)===i);
+b.innerHTML='<small>0'+(i+1)+' · '+level+'</small><strong>'+title+'</strong><span>'+desc+'</span><b>'+done.filter(x=>Math.floor(x/3)===i).length+'/3 aulas　→</b>';b.onclick=()=>show([i*3,i*3+1,i*3+2].find(n=>!done.includes(n))??i*3);$('cards').append(b)})}
+function show(i,focus=true){
+current=i;cards();let [title,body,ex,q,opts,correct,why,action,src]=lessons[i];
+$('content').innerHTML='<small>'+paths[Math.floor(i/3)][0]+' · Aula '+(i%3+1)+' de 3</small><h2>'+title+'</h2><p>'+body+'</p><div class="case"><b>'+caseName+'</b><br>'+ex+'</div><p><b>No ProjectFlow Pro</b> · '+action+'</p><a id="read" href="#s'+src+'">Leitura · '+sources[src][0]+'</a><h3>'+q+'</h3><div id="answers"></div><div id="feedback" role="status"></div><div class="row"><button id="prev">← Voltar</button><button class="next" id="next">'+(i===8?'Ir ao simulador':i%3===2?'Próxima trilha →':'Próxima aula →')+'</button></div>';
+$('read').onclick=()=>$('s'+src).open=true;
+opts.forEach((o,j)=>{let b=document.createElement('button');b.className='option';b.textContent=o;b.onclick=()=>{
+document.querySelectorAll('.option').forEach(x=>x.setAttribute('aria-pressed',x===b));
+if(j===correct){if(!done.includes(i))done.push(i);try{localStorage.setItem(key,JSON.stringify(done))}catch{}cards()}
+$('feedback').textContent=(j===correct?(done.length===9?'Você concluiu as 9 aulas! ':'Correto! '):'Tente novamente. ')+why};$('answers').append(b)});
+$('prev').onclick=()=>i?show(i-1):location.hash='paths';$('next').onclick=()=>i<8?show(i+1):location.hash='lab';
+if(focus){$('lesson').focus({preventScroll:true});$('lesson').scrollIntoView()}}
+$('reset').onclick=()=>{if(confirm('Apagar o progresso apenas de '+caseName+'?')){done=[];try{localStorage.removeItem(key)}catch{}show(0,false)}};
+$('start').onclick=()=>show(resume());
+function calc(){
+let [p,e,a]=['pv','ev','ac'].map(id=>{let s=$(id).value.trim();return /^(?:\d+|\d{1,3}(?:\.\d{3})+)(?:,\d{1,2})?$/.test(s)?Number(s.replaceAll('.','').replace(',','.')):NaN});
+let f=x=>x.toFixed(2).replace('.',',');
+$('result').textContent=![p,e,a].every(Number.isFinite)||p<=0||a<=0?'Informe PV e AC positivos e EV não negativo. Use vírgula para centavos.':'SPI '+f(e/p)+' · '+(e<p?'Avanço abaixo do previsto':e>p?'Avanço acima do previsto':'Avanço conforme previsto')+'. CPI '+f(e/a)+' · '+(e<a?'O custo supera o valor entregue.':e>a?'O custo ficou abaixo do valor entregue.':'Custo igual ao valor entregue.')}
+
+$('calc').onclick=calc;$('example').onclick=initial;
+document.querySelectorAll('input').forEach(x=>x.oninput=()=>$('result').textContent='Toque em Calcular para atualizar.');
+let saved=0;try{saved=Number(localStorage.getItem('pfObraAtual')==='1')}catch{}
+choose(saved)
+</script></html>
